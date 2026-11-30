@@ -10,6 +10,12 @@ Lilly_core/
 xsim.dir/
 *.backup.*
 
+# ...but keep the simulation logs that belong to the repository
+!docs/reports/sim_logs/*.log
+
+# Temporary simulation work folder (run_all_tests.bat)
+.sim/
+
 # Model checkpoint and tokenizer (download separately)
 llama2.c/
 

@@ -1,0 +1,42 @@
+#-----------------------------------------------------------
+# xsim v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Mon Nov 30 13:49:24 2026
+# Process ID         : 18572
+# Current directory  : C:/work/tiny-llm-fpga/.sim
+# Command line       : xsim.exe -log ..\docs\reports\sim_logs\tb_wstore.log -mode tcl -source {xsim.dir/snap_tb_wstore/xsim_script.tcl}
+# Log file           : C:/work/tiny-llm-fpga/.sim/../docs/reports/sim_logs/tb_wstore.log
+# Journal file       : C:/work/tiny-llm-fpga/.sim\xsim.jou
+# Running On         : SanukaPCs
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26220
+# Processor Detail   : AMD Ryzen 7 7730U with Radeon Graphics         
+# CPU Frequency      : 1996 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 14861 MB
+# Swap memory        : 8321 MB
+# Total Virtual      : 23183 MB
+# Available Virtual  : 3780 MB
+#-----------------------------------------------------------
+source xsim.dir/snap_tb_wstore/xsim_script.tcl
+# xsim {snap_tb_wstore} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+case 0: sel 0 layer 0 rows 64 cols 64  cycles 72        ok
+case 1: sel 0 layer 4 rows 64 cols 64  cycles 72        ok
+case 2: sel 1 layer 2 rows 32 cols 64  cycles 72        ok
+case 3: sel 2 layer 3 rows 32 cols 64  cycles 72        ok
+case 4: sel 3 layer 1 rows 64 cols 64  cycles 72        ok
+case 5: sel 4 layer 0 rows 172 cols 64  cycles 212        ok
+case 6: sel 4 layer 4 rows 172 cols 64  cycles 212        ok
+case 7: sel 5 layer 2 rows 172 cols 64  cycles 212        ok
+case 8: sel 6 layer 0 rows 64 cols 172  cycles 180        ok
+case 9: sel 6 layer 3 rows 64 cols 172  cycles 180        ok
+case 10: sel 7 layer 0 rows 512 cols 64  cycles 562        ok
+ALL PASS: 11 cases, 1412 rows bit-exact (weight_store + matvec)
+$finish called at time : 28995 ns : File "C:/work/tiny-llm-fpga/tb/tb_wstore.v" Line 108
+exit
+INFO: [Common 17-206] Exiting xsim at Mon Nov 30 13:49:26 2026...

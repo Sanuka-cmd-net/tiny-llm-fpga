@@ -387,7 +387,7 @@ Notable problems found and how each was root-caused.
    - `python ref/export_packed.py` (512-bit packed weight words for the block-RAM ROM)
    - `python ref/export_top_cases.py` (embedding table and golden tokens for the full chip)
 2. Create a Vivado project, add all files under `rtl/` and set `llm_top` as the top module.
-3. For behavioural simulation, add a testbench from `tb/` and run it. For the full chip, run `tb_llm_top`; it writes the generated tokens to `golden/tokens_chip.txt`.
+3. To run every testbench in one go, use `run_all_tests.bat` (Windows, Vivado 2025.2 in batch mode). It compiles `rtl/*.v` with each testbench in turn and keeps one log per testbench in `docs/reports/sim_logs/`; the last lines of each log are the `ALL PASS` / `FAIL` summary. To run a single testbench in the Vivado GUI instead, add it from `tb/` as a simulation source and run it. For the full chip, run `tb_llm_top`; it writes the generated tokens to `golden/tokens_chip.txt`.
 4. Decode the generated tokens into text: `python ref/decode_chip.py`.
 5. To reproduce the timing result, add a 10 ns clock constraint (`create_clock -period 10.000 -name clk [get_ports clk]`), run synthesis and implementation, then `report_timing_summary`.
 
@@ -411,9 +411,11 @@ tiny-llm-fpga/
 ├── docs/
 │   ├── figures/                # fig1_architecture.png, fig2_token_timeline.png
 │   └── reports/                # Raw Vivado utilisation and timing reports
+│       └── sim_logs/           # One simulation log per testbench (written by run_all_tests.bat)
 ├── screenshots/
 │   ├── implementation/         # Routed timing summary, utilisation
 │   └── simulation/             # tb_llm_top console, waveforms
+├── run_all_tests.bat           # Runs every testbench in XSim batch mode, one log each
 ├── .gitignore
 ├── LICENSE
 └── README.md

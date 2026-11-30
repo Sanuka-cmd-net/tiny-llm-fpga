@@ -1,0 +1,36 @@
+#-----------------------------------------------------------
+# xsim v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Mon Nov 30 13:49:09 2026
+# Process ID         : 5784
+# Current directory  : C:/work/tiny-llm-fpga/.sim
+# Command line       : xsim.exe -log ..\docs\reports\sim_logs\tb_ffn_gate.log -mode tcl -source {xsim.dir/snap_tb_ffn_gate/xsim_script.tcl}
+# Log file           : C:/work/tiny-llm-fpga/.sim/../docs/reports/sim_logs/tb_ffn_gate.log
+# Journal file       : C:/work/tiny-llm-fpga/.sim\xsim.jou
+# Running On         : SanukaPCs
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26220
+# Processor Detail   : AMD Ryzen 7 7730U with Radeon Graphics         
+# CPU Frequency      : 1996 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 14861 MB
+# Swap memory        : 8321 MB
+# Total Virtual      : 23183 MB
+# Available Virtual  : 3663 MB
+#-----------------------------------------------------------
+source xsim.dir/snap_tb_ffn_gate/xsim_script.tcl
+# xsim {snap_tb_ffn_gate} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+call 0: cycles 178        ok
+call 1: cycles 178        ok
+call 2: cycles 178        ok
+call 3: cycles 178        ok
+call 23: cycles 178        ok
+ALL PASS: 24 ffn_gate calls (172 elements each) bit-exact, avg 178 cycles
+$finish called at time : 126305 ns : File "C:/work/tiny-llm-fpga/tb/tb_ffn_gate.v" Line 85
+exit
+INFO: [Common 17-206] Exiting xsim at Mon Nov 30 13:49:12 2026...

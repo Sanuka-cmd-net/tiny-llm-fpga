@@ -1,0 +1,41 @@
+#-----------------------------------------------------------
+# xsim v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Mon Nov 30 13:48:37 2026
+# Process ID         : 25200
+# Current directory  : C:/work/tiny-llm-fpga/.sim
+# Command line       : xsim.exe -log ..\docs\reports\sim_logs\tb_matvec_all.log -mode tcl -source {xsim.dir/snap_tb_matvec_all/xsim_script.tcl}
+# Log file           : C:/work/tiny-llm-fpga/.sim/../docs/reports/sim_logs/tb_matvec_all.log
+# Journal file       : C:/work/tiny-llm-fpga/.sim\xsim.jou
+# Running On         : SanukaPCs
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26220
+# Processor Detail   : AMD Ryzen 7 7730U with Radeon Graphics         
+# CPU Frequency      : 1996 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 14861 MB
+# Swap memory        : 8321 MB
+# Total Virtual      : 23183 MB
+# Available Virtual  : 3733 MB
+#-----------------------------------------------------------
+source xsim.dir/snap_tb_matvec_all/xsim_script.tcl
+# xsim {snap_tb_matvec_all} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+case 0: rows 64 cols 64  cycles 72        ok
+case 1: rows 32 cols 64  cycles 72        ok
+case 2: rows 32 cols 64  cycles 72        ok
+case 3: rows 64 cols 64  cycles 72        ok
+case 4: rows 172 cols 64  cycles 212        ok
+case 5: rows 172 cols 64  cycles 212        ok
+case 6: rows 64 cols 172  cycles 180        ok
+case 7: rows 512 cols 64  cycles 562        ok
+case 8: rows 64 cols 64  cycles 72        ok
+case 9: rows 64 cols 64  cycles 72        ok
+ALL PASS: 10 cases, 1240 rows bit-exact (P=64)
+$finish called at time : 24025 ns : File "C:/work/tiny-llm-fpga/tb/tb_matvec_all.v" Line 129
+exit
+INFO: [Common 17-206] Exiting xsim at Mon Nov 30 13:48:39 2026...

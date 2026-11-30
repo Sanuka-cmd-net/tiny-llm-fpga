@@ -1,0 +1,36 @@
+#-----------------------------------------------------------
+# xsim v2025.2 (64-bit)
+# SW Build 6299465 on Fri Nov 14 19:35:11 GMT 2025
+# IP Build 6300035 on Fri Nov 14 10:48:45 MST 2025
+# SharedData Build 6298862 on Thu Nov 13 04:50:51 MST 2025
+# Start of session at: Mon Nov 30 14:04:45 2026
+# Process ID         : 22284
+# Current directory  : C:/work/tiny-llm-fpga/.sim
+# Command line       : xsim.exe -log ..\docs\reports\sim_logs\tb_attn_unit.log -mode tcl -source {xsim.dir/snap_tb_attn_unit/xsim_script.tcl}
+# Log file           : C:/work/tiny-llm-fpga/.sim/../docs/reports/sim_logs/tb_attn_unit.log
+# Journal file       : C:/work/tiny-llm-fpga/.sim\xsim.jou
+# Running On         : SanukaPCs
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26220
+# Processor Detail   : AMD Ryzen 7 7730U with Radeon Graphics         
+# CPU Frequency      : 1996 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 14861 MB
+# Swap memory        : 9401 MB
+# Total Virtual      : 24263 MB
+# Available Virtual  : 2348 MB
+#-----------------------------------------------------------
+source xsim.dir/snap_tb_attn_unit/xsim_script.tcl
+# xsim {snap_tb_attn_unit} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+call 0: layer 0 pos 0  cycles 95        ok
+call 1: layer 1 pos 0  cycles 95        ok
+call 2: layer 0 pos 1  cycles 97        ok
+call 3: layer 1 pos 1  cycles 97        ok
+call 95: layer 1 pos 47  cycles 189        ok
+ALL PASS: 96 attention calls (2 layers, pos 0..47) bit-exact, avg 142 cycles
+$finish called at time : 263105 ns : File "C:/work/tiny-llm-fpga/tb/tb_attn_unit.v" Line 96
+exit
+INFO: [Common 17-206] Exiting xsim at Mon Nov 30 14:04:48 2026...

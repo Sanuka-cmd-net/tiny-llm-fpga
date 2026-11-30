@@ -1,0 +1,42 @@
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/work/tiny-llm-fpga/rtl/attn_half.v" into library work
+INFO: [VRFC 10-311] analyzing module attn_half
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/work/tiny-llm-fpga/rtl/attn_head.v" into library work
+INFO: [VRFC 10-311] analyzing module attn_head
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/work/tiny-llm-fpga/rtl/attn_unit.v" into library work
+INFO: [VRFC 10-311] analyzing module attn_unit
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/work/tiny-llm-fpga/rtl/ffn_gate.v" into library work
+INFO: [VRFC 10-311] analyzing module ffn_gate
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/work/tiny-llm-fpga/rtl/ffn_half.v" into library work
+INFO: [VRFC 10-311] analyzing module ffn_half
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/work/tiny-llm-fpga/rtl/head_unit.v" into library work
+INFO: [VRFC 10-311] analyzing module head_unit
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/work/tiny-llm-fpga/rtl/linear_unit.v" into library work
+INFO: [VRFC 10-311] analyzing module linear_unit
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/work/tiny-llm-fpga/rtl/llm_top.v" into library work
+INFO: [VRFC 10-311] analyzing module llm_top
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/work/tiny-llm-fpga/rtl/matvec_unit.v" into library work
+INFO: [VRFC 10-311] analyzing module matvec_unit
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/work/tiny-llm-fpga/rtl/residual_add.v" into library work
+INFO: [VRFC 10-311] analyzing module residual_add
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/work/tiny-llm-fpga/rtl/rmsnorm_unit.v" into library work
+INFO: [VRFC 10-311] analyzing module rmsnorm_unit
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/work/tiny-llm-fpga/rtl/rope_unit.v" into library work
+INFO: [VRFC 10-311] analyzing module rope_unit
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/work/tiny-llm-fpga/rtl/weight_store.v" into library work
+INFO: [VRFC 10-311] analyzing module weight_store
+INFO: [VRFC 10-2263] Analyzing Verilog file "C:/work/tiny-llm-fpga/tb/tb_residual_add.v" into library work
+INFO: [VRFC 10-311] analyzing module tb_residual_add
+Vivado Simulator v2025.2
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: C:/AMDDesignTools/2025.2/Vivado/bin/unwrapped/win64.o/xelab.exe -debug off tb_residual_add -s snap_tb_residual_add 
+Multi-threading is on. Using 14 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module work.residual_add
+Compiling module work.tb_residual_add
+Built simulation snapshot snap_tb_residual_add
