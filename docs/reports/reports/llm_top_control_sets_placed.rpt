@@ -1,0 +1,581 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Sun Nov 29 00:53:00 2026
+| Host         : SanukaPCs running 64-bit major release  (build 9200)
+| Command      : report_control_sets -verbose -file llm_top_control_sets_placed.rpt
+| Design       : llm_top
+| Device       : xc7a200t
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Control Set Information
+
+Table of Contents
+-----------------
+1. Summary
+2. Histogram
+3. Flip-Flop Distribution
+4. Detailed Control Set Information
+
+1. Summary
+----------
+
++----------------------------------------------------------+-------+
+|                          Status                          | Count |
++----------------------------------------------------------+-------+
+| Total control sets                                       |   503 |
+|    Minimum number of control sets                        |   503 |
+|    Addition due to synthesis replication                 |     0 |
+|    Addition due to physical synthesis replication        |     0 |
+| Unused register locations in slices containing registers |   878 |
++----------------------------------------------------------+-------+
+* Control sets can be merged at opt_design using control_set_merge or merge_equivalent_drivers
+** Run report_qor_suggestions for automated merging and remapping suggestions
+
+
+2. Histogram
+------------
+
++--------------------+-------+
+|       Fanout       | Count |
++--------------------+-------+
+| Total control sets |   503 |
+| >= 0 to < 4        |     1 |
+| >= 4 to < 6        |    28 |
+| >= 6 to < 8        |     8 |
+| >= 8 to < 10       |    21 |
+| >= 10 to < 12      |    21 |
+| >= 12 to < 14      |     8 |
+| >= 14 to < 16      |     4 |
+| >= 16              |   412 |
++--------------------+-------+
+* Control sets can be remapped at either synth_design or opt_design
+
+
+3. Flip-Flop Distribution
+-------------------------
+
++--------------+-----------------------+------------------------+-----------------+--------------+
+| Clock Enable | Synchronous Set/Reset | Asynchronous Set/Reset | Total Registers | Total Slices |
++--------------+-----------------------+------------------------+-----------------+--------------+
+| No           | No                    | No                     |            3166 |         1046 |
+| No           | No                    | Yes                    |               0 |            0 |
+| No           | Yes                   | No                     |            2367 |          926 |
+| Yes          | No                    | No                     |           10213 |         3342 |
+| Yes          | No                    | Yes                    |               0 |            0 |
+| Yes          | Yes                   | No                     |           15184 |         5421 |
++--------------+-----------------------+------------------------+-----------------+--------------+
+
+
+4. Detailed Control Set Information
+-----------------------------------
+
++----------------+---------------------------------------------------+------------------------------------------------+------------------+----------------+--------------+
+|  Clock Signal  |                   Enable Signal                   |                Set/Reset Signal                | Slice Load Count | Bel Load Count | Bels / Slice |
++----------------+---------------------------------------------------+------------------------------------------------+------------------+----------------+--------------+
+|  clk_IBUF_BUFG | uh/done_reg_0                                     | rst_IBUF                                       |                1 |              1 |         1.00 |
+|  clk_IBUF_BUFG | ua/lin/mv/FSM_onehot_state[3]_i_1_n_0             | rst_IBUF                                       |                1 |              4 |         4.00 |
+|  clk_IBUF_BUFG | uh/lin/mv/FSM_onehot_state[3]_i_1__1_n_0          | rst_IBUF                                       |                1 |              4 |         4.00 |
+|  clk_IBUF_BUFG | uh/lin/state_reg[1]_2[0]                          | rst_IBUF                                       |                1 |              4 |         4.00 |
+|  clk_IBUF_BUFG | ua/rms/k[3]_i_1_n_0                               | rst_IBUF                                       |                1 |              4 |         4.00 |
+|  clk_IBUF_BUFG | uh/rms/k[3]_i_1__1_n_0                            | rst_IBUF                                       |                1 |              4 |         4.00 |
+|  clk_IBUF_BUFG | ua/rp/E[0]                                        | rst_IBUF                                       |                1 |              4 |         4.00 |
+|  clk_IBUF_BUFG | uf/rms/k[3]_i_1__0_n_0                            | rst_IBUF                                       |                1 |              4 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/E[0]                                       | rst_IBUF                                       |                2 |              4 |         2.00 |
+|  clk_IBUF_BUFG | ua/rms/pj[0]                                      | rst_IBUF                                       |                2 |              4 |         2.00 |
+|  clk_IBUF_BUFG | uf/lin/mv/FSM_onehot_state[3]_i_1__0_n_0          | rst_IBUF                                       |                1 |              4 |         4.00 |
+|  clk_IBUF_BUFG | uf/E[0]                                           | rst_IBUF                                       |                2 |              4 |         2.00 |
+|  clk_IBUF_BUFG | uf/state_reg[3]_0[0]                              | rst_IBUF                                       |                1 |              4 |         4.00 |
+|  clk_IBUF_BUFG | uf/lin/E[0]                                       | rst_IBUF                                       |                2 |              4 |         2.00 |
+|  clk_IBUF_BUFG | uf/res/E[0]                                       | rst_IBUF                                       |                2 |              4 |         2.00 |
+|  clk_IBUF_BUFG | uh/lin/E[0]                                       | rst_IBUF                                       |                1 |              4 |         4.00 |
+|  clk_IBUF_BUFG | ua/au/kvh[0].hd[1].u/kk[4]_i_1__0_n_0             | rst_IBUF                                       |                1 |              5 |         5.00 |
+|  clk_IBUF_BUFG | ua/res/state_reg[4][0]                            | rst_IBUF                                       |                4 |              5 |         1.25 |
+|  clk_IBUF_BUFG | ua/au/kvh[0].hd[0].u/kk[4]_i_1_n_0                | rst_IBUF                                       |                1 |              5 |         5.00 |
+|  clk_IBUF_BUFG | uf/rms/n_r[5]_i_1__1_n_0                          |                                                |                1 |              5 |         5.00 |
+|  clk_IBUF_BUFG | ua/au/kvh[3].hd[1].u/kk[4]_i_1__6_n_0             | rst_IBUF                                       |                1 |              5 |         5.00 |
+|  clk_IBUF_BUFG | ua/au/kvh[3].hd[0].u/kk[4]_i_1__5_n_0             | rst_IBUF                                       |                1 |              5 |         5.00 |
+|  clk_IBUF_BUFG | ua/rms/n_r[5]_i_1__0_n_0                          |                                                |                1 |              5 |         5.00 |
+|  clk_IBUF_BUFG | ua/au/kvh[2].hd[1].u/kk[4]_i_1__4_n_0             | rst_IBUF                                       |                1 |              5 |         5.00 |
+|  clk_IBUF_BUFG | ua/au/kvh[2].hd[0].u/kk[4]_i_1__3_n_0             | rst_IBUF                                       |                1 |              5 |         5.00 |
+|  clk_IBUF_BUFG | ua/au/kvh[1].hd[1].u/kk[4]_i_1__2_n_0             | rst_IBUF                                       |                1 |              5 |         5.00 |
+|  clk_IBUF_BUFG | uh/rms/n_r[5]_i_1__2_n_0                          |                                                |                1 |              5 |         5.00 |
+|  clk_IBUF_BUFG | ua/au/kvh[1].hd[0].u/kk[4]_i_1__1_n_0             | rst_IBUF                                       |                1 |              5 |         5.00 |
+|  clk_IBUF_BUFG | uf/res/state_reg[2][0]                            | rst_IBUF                                       |                3 |              5 |         1.67 |
+|  clk_IBUF_BUFG | ua/rms/bl_r[5]_i_1_n_0                            |                                                |                4 |              6 |         1.50 |
+|  clk_IBUF_BUFG | uh/rms/sh_r[6]_i_1__1_n_0                         |                                                |                2 |              6 |         3.00 |
+|  clk_IBUF_BUFG | ua/rms/sh_r[6]_i_1_n_0                            |                                                |                1 |              6 |         6.00 |
+|  clk_IBUF_BUFG | uh/rms/bl_r[5]_i_1__1_n_0                         |                                                |                3 |              6 |         2.00 |
+|  clk_IBUF_BUFG | uf/rms/sh_r[6]_i_1__0_n_0                         |                                                |                1 |              6 |         6.00 |
+|  clk_IBUF_BUFG | uf/rms/bl_r[5]_i_1__0_n_0                         |                                                |                3 |              6 |         2.00 |
+|  clk_IBUF_BUFG | emb_addr[6]_i_1_n_0                               |                                                |                2 |              7 |         3.50 |
+|  clk_IBUF_BUFG | cnt[6]_i_1__23_n_0                                | rst_IBUF                                       |                3 |              7 |         2.33 |
+|  clk_IBUF_BUFG | ua/au/kvh[0].hd[0].u/div_load                     |                                                |                8 |              8 |         1.00 |
+|  clk_IBUF_BUFG | uf/cnt[7]_i_1__15_n_0                             | rst_IBUF                                       |                2 |              8 |         4.00 |
+|  clk_IBUF_BUFG | ua/au/kvh[0].hd[1].u/div_load                     |                                                |                8 |              8 |         1.00 |
+|  clk_IBUF_BUFG | ua/rp/cnt[7]_i_2__1_n_0                           | ua/rp/cnt[7]_i_1__8_n_0                        |                2 |              8 |         4.00 |
+|  clk_IBUF_BUFG | ua/au/kvh[1].hd[0].u/div_load                     |                                                |                8 |              8 |         1.00 |
+|  clk_IBUF_BUFG | ua/au/kvh[1].hd[1].u/div_load                     |                                                |                8 |              8 |         1.00 |
+|  clk_IBUF_BUFG | uh/xb_buf_reg_i_1__0_n_0                          |                                                |                3 |              8 |         2.67 |
+|  clk_IBUF_BUFG | ua/au/kvh[3].hd[0].u/div_load                     |                                                |                8 |              8 |         1.00 |
+|  clk_IBUF_BUFG | uf/xb_buf_reg_i_1_n_0                             |                                                |                3 |              8 |         2.67 |
+|  clk_IBUF_BUFG | ua/au/kvh[2].hd[0].u/div_load                     |                                                |                7 |              8 |         1.14 |
+|  clk_IBUF_BUFG | ua/au/kvh[2].hd[1].u/div_load                     |                                                |                8 |              8 |         1.00 |
+|  clk_IBUF_BUFG | uh/rms/cnt[7]_i_1__18_n_0                         | rst_IBUF                                       |                3 |              8 |         2.67 |
+|  clk_IBUF_BUFG | uf/fg/cnt[7]_i_2__5_n_0                           | uf/fg/cnt[7]_i_1__14_n_0                       |                2 |              8 |         4.00 |
+|  clk_IBUF_BUFG | ua/au/kvh[3].hd[1].u/div_load                     |                                                |                6 |              8 |         1.33 |
+|  clk_IBUF_BUFG | uh/cnt[7]_i_1__19_n_0                             | rst_IBUF                                       |                3 |              8 |         2.67 |
+|  clk_IBUF_BUFG | ua/rms/cnt[7]_i_1__10_n_0                         | rst_IBUF                                       |                2 |              8 |         4.00 |
+|  clk_IBUF_BUFG | ua/lr_addr[7]_i_1_n_0                             |                                                |                5 |              8 |         1.60 |
+|  clk_IBUF_BUFG | uf/rms/cnt[7]_i_1__13_n_0                         | rst_IBUF                                       |                3 |              8 |         2.67 |
+|  clk_IBUF_BUFG | ua/au/kvh[0].hd[0].u/idx[0]                       | rst_IBUF                                       |                4 |              9 |         2.25 |
+|  clk_IBUF_BUFG | uh/E[0]                                           | rst_IBUF                                       |                4 |              9 |         2.25 |
+|  clk_IBUF_BUFG | uh/tok[8]_i_1_n_0                                 | rst_IBUF                                       |                3 |              9 |         3.00 |
+|  clk_IBUF_BUFG | uh/lin/mv/cnt[0]                                  | rst_IBUF                                       |                3 |             10 |         3.33 |
+|  clk_IBUF_BUFG | ua/au/kvh[2].hd[0].u/state[0]                     | rst_IBUF                                       |                5 |             10 |         2.00 |
+|  clk_IBUF_BUFG | ua/au/kvh[2].hd[0].u/cnt[9]_i_1__3_n_0            | rst_IBUF                                       |                4 |             10 |         2.50 |
+|  clk_IBUF_BUFG | ua/au/kvh[2].hd[1].u/cnt[9]_i_1__4_n_0            | rst_IBUF                                       |                4 |             10 |         2.50 |
+|  clk_IBUF_BUFG | ua/au/kvh[1].hd[0].u/cnt[9]_i_1__1_n_0            | rst_IBUF                                       |                4 |             10 |         2.50 |
+|  clk_IBUF_BUFG | ua/au/kvh[1].hd[1].u/state[0]                     | rst_IBUF                                       |                6 |             10 |         1.67 |
+|  clk_IBUF_BUFG | ua/au/kvh[1].hd[0].u/state[0]                     | rst_IBUF                                       |                5 |             10 |         2.00 |
+|  clk_IBUF_BUFG | ua/au/kvh[3].hd[0].u/state[0]                     | rst_IBUF                                       |                4 |             10 |         2.50 |
+|  clk_IBUF_BUFG | ua/au/kvh[1].hd[1].u/cnt[9]_i_1__2_n_0            | rst_IBUF                                       |                7 |             10 |         1.43 |
+|  clk_IBUF_BUFG | ua/lin/mv/cnt[0]                                  | rst_IBUF                                       |                3 |             10 |         3.33 |
+|  clk_IBUF_BUFG | ua/au/kvh[3].hd[0].u/cnt[9]_i_1__5_n_0            | rst_IBUF                                       |                4 |             10 |         2.50 |
+|  clk_IBUF_BUFG |                                                   | uf/fg/idx_r0                                   |                2 |             10 |         5.00 |
+|  clk_IBUF_BUFG | ua/au/kvh[2].hd[1].u/state[0]                     | rst_IBUF                                       |                5 |             10 |         2.00 |
+|  clk_IBUF_BUFG | ua/au/kvh[0].hd[1].u/cnt[9]_i_1__0_n_0            | rst_IBUF                                       |                3 |             10 |         3.33 |
+|  clk_IBUF_BUFG | ua/lin/mv/blk[0]                                  | rst_IBUF                                       |                3 |             10 |         3.33 |
+|  clk_IBUF_BUFG | ua/au/kvh[0].hd[1].u/state[0]                     | rst_IBUF                                       |                4 |             10 |         2.50 |
+|  clk_IBUF_BUFG | ua/au/kvh[0].hd[0].u/cnt[9]_i_1_n_0               | rst_IBUF                                       |                5 |             10 |         2.00 |
+|  clk_IBUF_BUFG | ua/au/kvh[3].hd[1].u/state[0]                     | rst_IBUF                                       |                5 |             10 |         2.00 |
+|  clk_IBUF_BUFG | ua/au/kvh[0].hd[0].u/state_0[0]                   | rst_IBUF                                       |                3 |             10 |         3.33 |
+|  clk_IBUF_BUFG | ua/au/kvh[3].hd[1].u/cnt[9]_i_1__6_n_0            | rst_IBUF                                       |                3 |             10 |         3.33 |
+|  clk_IBUF_BUFG | uf/res/cnt[7]_i_2__3_n_0                          | uf/res/cnt[7]_i_1__12_n_0                      |                3 |             11 |         3.67 |
+|  clk_IBUF_BUFG |                                                   | ua/au/kvh[1].hd[1].u/d_r_reg[11]_i_1_n_1       |                3 |             12 |         4.00 |
+|  clk_IBUF_BUFG |                                                   | ua/au/kvh[1].hd[0].u/d_r_reg[11]_i_1_n_1       |                3 |             12 |         4.00 |
+|  clk_IBUF_BUFG |                                                   | ua/au/kvh[2].hd[0].u/d_r_reg[11]_i_1_n_1       |                3 |             12 |         4.00 |
+|  clk_IBUF_BUFG |                                                   | ua/au/kvh[2].hd[1].u/d_r_reg[11]_i_1_n_1       |                3 |             12 |         4.00 |
+|  clk_IBUF_BUFG |                                                   | ua/au/kvh[3].hd[1].u/d_r_reg[11]_i_1_n_1       |                3 |             12 |         4.00 |
+|  clk_IBUF_BUFG |                                                   | ua/au/kvh[0].hd[0].u/d_r_reg[11]_i_1_n_1       |                3 |             12 |         4.00 |
+|  clk_IBUF_BUFG |                                                   | ua/au/kvh[0].hd[1].u/d_r_reg[11]_i_1_n_1       |                3 |             12 |         4.00 |
+|  clk_IBUF_BUFG |                                                   | ua/au/kvh[3].hd[0].u/d_r_reg[11]_i_1_n_1       |                3 |             12 |         4.00 |
+|  clk_IBUF_BUFG | uf/lin/mv/cnt[0]                                  | rst_IBUF                                       |                5 |             14 |         2.80 |
+|  clk_IBUF_BUFG | ua/res/cnt[7]_i_2_n_0                             | ua/res/cnt[7]_i_1_n_0                          |                5 |             14 |         2.80 |
+|  clk_IBUF_BUFG | uh/lin/cnt[6]_i_2__1_n_0                          | uh/lin/mv/y_valid_reg_0                        |                3 |             15 |         5.00 |
+|  clk_IBUF_BUFG | uh/lin/mv/blk[0]                                  | rst_IBUF                                       |                4 |             15 |         3.75 |
+|  clk_IBUF_BUFG | ua/lin/cnt[6]_i_2_n_0                             | ua/lin/mv/y_valid_reg_0                        |                5 |             17 |         3.40 |
+|  clk_IBUF_BUFG | uf/lin/cnt[6]_i_2__0_n_0                          | uf/lin/mv/y_valid_reg_0                        |                5 |             17 |         3.40 |
+|  clk_IBUF_BUFG | ua/au/kin[25][23]_i_1_n_0                         |                                                |                5 |             17 |         3.40 |
+|  clk_IBUF_BUFG | ua/au/kin[6][23]_i_1_n_0                          |                                                |                5 |             17 |         3.40 |
+|  clk_IBUF_BUFG | ua/au/kin[8][23]_i_1_n_0                          |                                                |                5 |             17 |         3.40 |
+|  clk_IBUF_BUFG | ua/au/kin[9][23]_i_1_n_0                          |                                                |                5 |             17 |         3.40 |
+|  clk_IBUF_BUFG | ua/au/kin[13][23]_i_1_n_0                         |                                                |                5 |             17 |         3.40 |
+|  clk_IBUF_BUFG | ua/au/kin[21][23]_i_1_n_0                         |                                                |                5 |             17 |         3.40 |
+|  clk_IBUF_BUFG | ua/au/kin[1][23]_i_1_n_0                          |                                                |                5 |             17 |         3.40 |
+|  clk_IBUF_BUFG | ua/au/kin[31][23]_i_1_n_0                         |                                                |                5 |             17 |         3.40 |
+|  clk_IBUF_BUFG | ua/au/kin[5][23]_i_1_n_0                          |                                                |                5 |             17 |         3.40 |
+|  clk_IBUF_BUFG | ua/au/kin[16][23]_i_1_n_0                         |                                                |                5 |             17 |         3.40 |
+|  clk_IBUF_BUFG | ua/au/kin[20][23]_i_1_n_0                         |                                                |                6 |             17 |         2.83 |
+|  clk_IBUF_BUFG | ua/au/kin[12][23]_i_1_n_0                         |                                                |                5 |             17 |         3.40 |
+|  clk_IBUF_BUFG | ua/au/kin[18][23]_i_1_n_0                         |                                                |                5 |             17 |         3.40 |
+|  clk_IBUF_BUFG | ua/au/kin[11][23]_i_1_n_0                         |                                                |                5 |             17 |         3.40 |
+|  clk_IBUF_BUFG | ua/au/kin[15][23]_i_1_n_0                         |                                                |                5 |             17 |         3.40 |
+|  clk_IBUF_BUFG | ua/au/kin[27][23]_i_1_n_0                         |                                                |                5 |             17 |         3.40 |
+|  clk_IBUF_BUFG | ua/au/kin[7][23]_i_1_n_0                          |                                                |                5 |             17 |         3.40 |
+|  clk_IBUF_BUFG | ua/au/kin[29][23]_i_1_n_0                         |                                                |                5 |             17 |         3.40 |
+|  clk_IBUF_BUFG | ua/au/kin[14][23]_i_1_n_0                         |                                                |                5 |             17 |         3.40 |
+|  clk_IBUF_BUFG | ua/au/kin[26][23]_i_1_n_0                         |                                                |                5 |             17 |         3.40 |
+|  clk_IBUF_BUFG | ua/au/kin[22][23]_i_1_n_0                         |                                                |                5 |             17 |         3.40 |
+|  clk_IBUF_BUFG | ua/au/kin[17][23]_i_1_n_0                         |                                                |                5 |             17 |         3.40 |
+|  clk_IBUF_BUFG | ua/au/kin[23][23]_i_1_n_0                         |                                                |                5 |             17 |         3.40 |
+|  clk_IBUF_BUFG | ua/au/kin[24][23]_i_1_n_0                         |                                                |                5 |             17 |         3.40 |
+|  clk_IBUF_BUFG | ua/au/kin[2][23]_i_1_n_0                          |                                                |                5 |             17 |         3.40 |
+|  clk_IBUF_BUFG | ua/au/kin[10][23]_i_1_n_0                         |                                                |                5 |             17 |         3.40 |
+|  clk_IBUF_BUFG | ua/au/kin[19][23]_i_1_n_0                         |                                                |                5 |             17 |         3.40 |
+|  clk_IBUF_BUFG | ua/au/kin[28][23]_i_1_n_0                         |                                                |                5 |             17 |         3.40 |
+|  clk_IBUF_BUFG | ua/au/kin[3][23]_i_1_n_0                          |                                                |                5 |             17 |         3.40 |
+|  clk_IBUF_BUFG | ua/au/kin[4][23]_i_1_n_0                          |                                                |                5 |             17 |         3.40 |
+|  clk_IBUF_BUFG | ua/au/kin[30][23]_i_1_n_0                         |                                                |                5 |             17 |         3.40 |
+|  clk_IBUF_BUFG | ua/au/kin[0]                                      |                                                |                5 |             17 |         3.40 |
+|  clk_IBUF_BUFG | pos_r[0]                                          | rst_IBUF                                       |                7 |             18 |         2.57 |
+|  clk_IBUF_BUFG | ua/au/vin[16][23]_i_1_n_0                         |                                                |                5 |             19 |         3.80 |
+|  clk_IBUF_BUFG | ua/au/vin[21][23]_i_1_n_0                         |                                                |                5 |             19 |         3.80 |
+|  clk_IBUF_BUFG | ua/au/vin[10][23]_i_1_n_0                         |                                                |                5 |             19 |         3.80 |
+|  clk_IBUF_BUFG | ua/au/vin[15][23]_i_1_n_0                         |                                                |                5 |             19 |         3.80 |
+|  clk_IBUF_BUFG | ua/au/vin[14][23]_i_1_n_0                         |                                                |                6 |             19 |         3.17 |
+|  clk_IBUF_BUFG | ua/au/vin[23][23]_i_1_n_0                         |                                                |                5 |             19 |         3.80 |
+|  clk_IBUF_BUFG | ua/au/vin[13][23]_i_1_n_0                         |                                                |                5 |             19 |         3.80 |
+|  clk_IBUF_BUFG | ua/au/vin[11][23]_i_1_n_0                         |                                                |                5 |             19 |         3.80 |
+|  clk_IBUF_BUFG | ua/au/vin[24][23]_i_1_n_0                         |                                                |                5 |             19 |         3.80 |
+|  clk_IBUF_BUFG | ua/au/vin[20][23]_i_1_n_0                         |                                                |                5 |             19 |         3.80 |
+|  clk_IBUF_BUFG | ua/au/vin[27][23]_i_1_n_0                         |                                                |                5 |             19 |         3.80 |
+|  clk_IBUF_BUFG | ua/au/vin[29][23]_i_1_n_0                         |                                                |                5 |             19 |         3.80 |
+|  clk_IBUF_BUFG | ua/au/vin[2][23]_i_1_n_0                          |                                                |                5 |             19 |         3.80 |
+|  clk_IBUF_BUFG | ua/au/vin[30][23]_i_1_n_0                         |                                                |                5 |             19 |         3.80 |
+|  clk_IBUF_BUFG | ua/au/vin[28][23]_i_1_n_0                         |                                                |                5 |             19 |         3.80 |
+|  clk_IBUF_BUFG | ua/au/vin[31][23]_i_1_n_0                         |                                                |                5 |             19 |         3.80 |
+|  clk_IBUF_BUFG | ua/au/vin[19][23]_i_1_n_0                         |                                                |                5 |             19 |         3.80 |
+|  clk_IBUF_BUFG | ua/au/vin[18][23]_i_1_n_0                         |                                                |                5 |             19 |         3.80 |
+|  clk_IBUF_BUFG | ua/au/vin[6][23]_i_1_n_0                          |                                                |                5 |             19 |         3.80 |
+|  clk_IBUF_BUFG | ua/au/vin[7][23]_i_1_n_0                          |                                                |                5 |             19 |         3.80 |
+|  clk_IBUF_BUFG | ua/au/vin[8][23]_i_1_n_0                          |                                                |                5 |             19 |         3.80 |
+|  clk_IBUF_BUFG | ua/au/vin[9][23]_i_1_n_0                          |                                                |                5 |             19 |         3.80 |
+|  clk_IBUF_BUFG | ua/au/vin[3][23]_i_1_n_0                          |                                                |               10 |             19 |         1.90 |
+|  clk_IBUF_BUFG | ua/au/vin[4][23]_i_1_n_0                          |                                                |                5 |             19 |         3.80 |
+|  clk_IBUF_BUFG | ua/au/vin[25][23]_i_1_n_0                         |                                                |                5 |             19 |         3.80 |
+|  clk_IBUF_BUFG | ua/au/vin[22][23]_i_1_n_0                         |                                                |                5 |             19 |         3.80 |
+|  clk_IBUF_BUFG | ua/au/vin[17][23]_i_1_n_0                         |                                                |                5 |             19 |         3.80 |
+|  clk_IBUF_BUFG | ua/au/vin[26][23]_i_1_n_0                         |                                                |                5 |             19 |         3.80 |
+|  clk_IBUF_BUFG | ua/au/vin[1][23]_i_1_n_0                          |                                                |               10 |             19 |         1.90 |
+|  clk_IBUF_BUFG | ua/au/vin[0]                                      |                                                |                8 |             19 |         2.38 |
+|  clk_IBUF_BUFG | ua/au/vin[12][23]_i_1_n_0                         |                                                |                5 |             19 |         3.80 |
+|  clk_IBUF_BUFG | ua/au/vin[5][23]_i_1_n_0                          |                                                |                5 |             19 |         3.80 |
+|  clk_IBUF_BUFG | uf/rms/e_r[6]_i_1__0_n_0                          |                                                |                7 |             20 |         2.86 |
+|  clk_IBUF_BUFG | uh/rms/e_r[6]_i_1__1_n_0                          |                                                |                8 |             20 |         2.50 |
+|  clk_IBUF_BUFG | ua/rms/e_r[6]_i_1_n_0                             |                                                |                6 |             20 |         3.33 |
+|  clk_IBUF_BUFG | ua/cnt[7]_i_1__9_n_0                              | rst_IBUF                                       |                6 |             21 |         3.50 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[9]0                                 |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uh/lin/mv/maxabs0                                 | uh/lin/mv/maxabs[23]_i_1_n_0                   |                5 |             24 |         4.80 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[3]0                                 |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/au/kvh[1].hd[1].u/mx0                          | ua/au/kvh[1].hd[1].u/mx[0]                     |                7 |             24 |         3.43 |
+|  clk_IBUF_BUFG | ua/au/kvh[1].hd[0].u/mx0                          | ua/au/kvh[1].hd[0].u/mx[0]                     |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/au/kvh[2].hd[0].u/mx0                          | ua/au/kvh[2].hd[0].u/mx[0]                     |                7 |             24 |         3.43 |
+|  clk_IBUF_BUFG | ua/au/kvh[2].hd[1].u/mx0                          | ua/au/kvh[2].hd[1].u/mx[0]                     |                7 |             24 |         3.43 |
+|  clk_IBUF_BUFG | ua/au/kvh[3].hd[0].u/mx0                          | ua/au/kvh[3].hd[0].u/mx[0]                     |                8 |             24 |         3.00 |
+|  clk_IBUF_BUFG | ua/au/kvh[3].hd[1].u/mx0                          | ua/au/kvh[3].hd[1].u/mx[0]                     |                8 |             24 |         3.00 |
+|  clk_IBUF_BUFG | ua/au/kvh[0].hd[1].u/mx0                          | ua/au/kvh[0].hd[1].u/mx[0]                     |                7 |             24 |         3.43 |
+|  clk_IBUF_BUFG | ua/au/kvh[0].hd[0].u/mx0                          | ua/au/kvh[0].hd[0].u/mx[0]                     |                8 |             24 |         3.00 |
+|  clk_IBUF_BUFG | ua/lin/mv/maxabs0                                 | ua/lin/maxabs[23]_i_1_n_0                      |                7 |             24 |         3.43 |
+|  clk_IBUF_BUFG | ua/lin/E[1]                                       |                                                |                9 |             24 |         2.67 |
+|  clk_IBUF_BUFG | ua/lin/E[4]                                       |                                                |                7 |             24 |         3.43 |
+|  clk_IBUF_BUFG | ua/lin/E[5]                                       |                                                |                9 |             24 |         2.67 |
+|  clk_IBUF_BUFG | ua/lin/E[8]                                       |                                                |                5 |             24 |         4.80 |
+|  clk_IBUF_BUFG | ua/lin/E[11]                                      |                                                |               10 |             24 |         2.40 |
+|  clk_IBUF_BUFG | ua/lin/E[16]                                      |                                                |                9 |             24 |         2.67 |
+|  clk_IBUF_BUFG | ua/lin/E[18]                                      |                                                |                8 |             24 |         3.00 |
+|  clk_IBUF_BUFG | ua/lin/E[19]                                      |                                                |                9 |             24 |         2.67 |
+|  clk_IBUF_BUFG | ua/lin/E[20]                                      |                                                |               10 |             24 |         2.40 |
+|  clk_IBUF_BUFG | ua/lin/E[21]                                      |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/lin/E[10]                                      |                                                |                7 |             24 |         3.43 |
+|  clk_IBUF_BUFG | ua/lin/E[13]                                      |                                                |                7 |             24 |         3.43 |
+|  clk_IBUF_BUFG | ua/lin/E[0]                                       |                                                |                8 |             24 |         3.00 |
+|  clk_IBUF_BUFG | ua/lin/E[14]                                      |                                                |               12 |             24 |         2.00 |
+|  clk_IBUF_BUFG | ua/lin/E[17]                                      |                                                |                8 |             24 |         3.00 |
+|  clk_IBUF_BUFG | ua/lin/E[22]                                      |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/lin/E[23]                                      |                                                |                7 |             24 |         3.43 |
+|  clk_IBUF_BUFG | ua/lin/E[3]                                       |                                                |               10 |             24 |         2.40 |
+|  clk_IBUF_BUFG | ua/lin/E[12]                                      |                                                |               11 |             24 |         2.18 |
+|  clk_IBUF_BUFG | ua/lin/E[9]                                       |                                                |                8 |             24 |         3.00 |
+|  clk_IBUF_BUFG | ua/lin/E[24]                                      |                                                |                9 |             24 |         2.67 |
+|  clk_IBUF_BUFG | ua/lin/E[2]                                       |                                                |               11 |             24 |         2.18 |
+|  clk_IBUF_BUFG | ua/lin/E[6]                                       |                                                |               10 |             24 |         2.40 |
+|  clk_IBUF_BUFG | ua/lin/E[15]                                      |                                                |                7 |             24 |         3.43 |
+|  clk_IBUF_BUFG | ua/lin/E[54]                                      |                                                |                9 |             24 |         2.67 |
+|  clk_IBUF_BUFG | ua/lin/E[55]                                      |                                                |               10 |             24 |         2.40 |
+|  clk_IBUF_BUFG | ua/lin/E[62]                                      |                                                |                5 |             24 |         4.80 |
+|  clk_IBUF_BUFG | ua/lin/E[32]                                      |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/lin/E[25]                                      |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/lin/E[49]                                      |                                                |                7 |             24 |         3.43 |
+|  clk_IBUF_BUFG | ua/lin/E[61]                                      |                                                |                8 |             24 |         3.00 |
+|  clk_IBUF_BUFG | ua/lin/E[34]                                      |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/lin/E[57]                                      |                                                |                9 |             24 |         2.67 |
+|  clk_IBUF_BUFG | ua/lin/E[38]                                      |                                                |               11 |             24 |         2.18 |
+|  clk_IBUF_BUFG | ua/lin/E[52]                                      |                                                |                9 |             24 |         2.67 |
+|  clk_IBUF_BUFG | ua/lin/E[31]                                      |                                                |                8 |             24 |         3.00 |
+|  clk_IBUF_BUFG | ua/lin/E[28]                                      |                                                |                7 |             24 |         3.43 |
+|  clk_IBUF_BUFG | ua/lin/E[39]                                      |                                                |               10 |             24 |         2.40 |
+|  clk_IBUF_BUFG | ua/lin/E[53]                                      |                                                |                9 |             24 |         2.67 |
+|  clk_IBUF_BUFG | ua/lin/E[36]                                      |                                                |               11 |             24 |         2.18 |
+|  clk_IBUF_BUFG | ua/lin/E[50]                                      |                                                |                9 |             24 |         2.67 |
+|  clk_IBUF_BUFG | ua/lin/E[30]                                      |                                                |               10 |             24 |         2.40 |
+|  clk_IBUF_BUFG | ua/lin/E[43]                                      |                                                |                5 |             24 |         4.80 |
+|  clk_IBUF_BUFG | ua/lin/E[47]                                      |                                                |                7 |             24 |         3.43 |
+|  clk_IBUF_BUFG | ua/lin/E[29]                                      |                                                |                7 |             24 |         3.43 |
+|  clk_IBUF_BUFG | ua/lin/E[37]                                      |                                                |               10 |             24 |         2.40 |
+|  clk_IBUF_BUFG | ua/lin/E[51]                                      |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/lin/E[44]                                      |                                                |                9 |             24 |         2.67 |
+|  clk_IBUF_BUFG | ua/lin/E[42]                                      |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/lin/E[58]                                      |                                                |                8 |             24 |         3.00 |
+|  clk_IBUF_BUFG | ua/lin/E[60]                                      |                                                |                7 |             24 |         3.43 |
+|  clk_IBUF_BUFG | ua/lin/E[33]                                      |                                                |               10 |             24 |         2.40 |
+|  clk_IBUF_BUFG | ua/lin/E[45]                                      |                                                |                9 |             24 |         2.67 |
+|  clk_IBUF_BUFG | ua/lin/E[56]                                      |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/lin/E[63]                                      |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/lin/E[26]                                      |                                                |               10 |             24 |         2.40 |
+|  clk_IBUF_BUFG | ua/lin/E[35]                                      |                                                |                8 |             24 |         3.00 |
+|  clk_IBUF_BUFG | ua/lin/E[59]                                      |                                                |                8 |             24 |         3.00 |
+|  clk_IBUF_BUFG | ua/lin/E[46]                                      |                                                |                7 |             24 |         3.43 |
+|  clk_IBUF_BUFG | ua/lin/E[40]                                      |                                                |                8 |             24 |         3.00 |
+|  clk_IBUF_BUFG | ua/lin/E[48]                                      |                                                |                8 |             24 |         3.00 |
+|  clk_IBUF_BUFG | ua/lin/E[41]                                      |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/lin/E[27]                                      |                                                |                7 |             24 |         3.43 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[0]0                                 |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[10]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[11]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[12]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[13]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[14]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[15]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[16]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[18]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[17]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[19]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[1]0                                 |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[20]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[21]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/lin/E[7]                                       |                                                |               12 |             24 |         2.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[23]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[24]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[26]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[25]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[27]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[28]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[29]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[59]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[2]0                                 |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[30]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[32]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[31]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[33]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[34]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[35]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[37]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[36]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[38]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[39]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[3]0                                 |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[41]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[40]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[42]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[43]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[45]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[44]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[46]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[47]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[48]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[49]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[4]0                                 |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[50]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[51]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[53]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[52]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[54]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[55]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[56]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[58]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[57]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[60]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[5]0                                 |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[61]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[62]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[6]0                                 |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[63]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[7]0                                 |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[8]0                                 |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[9]0                                 |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/xm_reg[22]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/lin/mv/maxabs0                                 | uf/lin/maxabs[23]_i_1_n_0                      |                5 |             24 |         4.80 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[16]                        |                                                |                5 |             24 |         4.80 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[11]                        |                                                |                4 |             24 |         6.00 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[2]                         |                                                |                4 |             24 |         6.00 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[19]                        |                                                |                8 |             24 |         3.00 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[0]                         |                                                |                4 |             24 |         6.00 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[6]                         |                                                |                4 |             24 |         6.00 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[8]                         |                                                |                5 |             24 |         4.80 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[10]                        |                                                |                5 |             24 |         4.80 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[1]                         |                                                |                8 |             24 |         3.00 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[3]                         |                                                |                5 |             24 |         4.80 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[4]                         |                                                |                4 |             24 |         6.00 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[5]                         |                                                |                3 |             24 |         8.00 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[14]                        |                                                |                7 |             24 |         3.43 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[20]                        |                                                |                5 |             24 |         4.80 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[24]                        |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[26]                        |                                                |                4 |             24 |         6.00 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[9]                         |                                                |                9 |             24 |         2.67 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[13]                        |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[15]                        |                                                |                7 |             24 |         3.43 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[18]                        |                                                |                4 |             24 |         6.00 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[7]                         |                                                |                4 |             24 |         6.00 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[12]                        |                                                |                8 |             24 |         3.00 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[21]                        |                                                |                5 |             24 |         4.80 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[22]                        |                                                |                3 |             24 |         8.00 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[23]                        |                                                |                3 |             24 |         8.00 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[27]                        |                                                |                5 |             24 |         4.80 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[28]                        |                                                |                4 |             24 |         6.00 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[17]                        |                                                |                5 |             24 |         4.80 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[25]                        |                                                |                9 |             24 |         2.67 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[46]                        |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[44]                        |                                                |                5 |             24 |         4.80 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[29]                        |                                                |                5 |             24 |         4.80 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[45]                        |                                                |                4 |             24 |         6.00 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[47]                        |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[48]                        |                                                |                4 |             24 |         6.00 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[52]                        |                                                |                8 |             24 |         3.00 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[60]                        |                                                |                5 |             24 |         4.80 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[61]                        |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[55]                        |                                                |                5 |             24 |         4.80 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[49]                        |                                                |                4 |             24 |         6.00 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[53]                        |                                                |               10 |             24 |         2.40 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[54]                        |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[38]                        |                                                |                7 |             24 |         3.43 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[31]                        |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[50]                        |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[34]                        |                                                |                4 |             24 |         6.00 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[32]                        |                                                |                5 |             24 |         4.80 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[39]                        |                                                |                5 |             24 |         4.80 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[51]                        |                                                |                8 |             24 |         3.00 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[36]                        |                                                |                5 |             24 |         4.80 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[62]                        |                                                |                7 |             24 |         3.43 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[58]                        |                                                |                7 |             24 |         3.43 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[37]                        |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[43]                        |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[56]                        |                                                |               10 |             24 |         2.40 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[59]                        |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[57]                        |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[42]                        |                                                |                4 |             24 |         6.00 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[63]                        |                                                |                4 |             24 |         6.00 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[33]                        |                                                |                4 |             24 |         6.00 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[30]                        |                                                |                9 |             24 |         2.67 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[35]                        |                                                |                5 |             24 |         4.80 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[41]                        |                                                |                9 |             24 |         2.67 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[31]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[32]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[0]0                                 |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[10]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[11]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[12]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[13]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[14]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[15]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[16]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[18]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[17]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[19]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[1]0                                 |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[21]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[20]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[22]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[23]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[24]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[26]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[25]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[27]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[28]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[29]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[2]0                                 |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[30]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[63]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[33]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[34]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[35]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[36]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[37]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[38]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[39]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/lin/o_addr_reg[2]_0[40]                        |                                                |               10 |             24 |         2.40 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[40]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[41]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[42]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[44]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[43]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[45]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[46]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[47]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[48]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[49]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[4]0                                 |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[50]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[52]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[51]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[53]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[54]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[55]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[56]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[57]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[58]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[59]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[5]0                                 |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[60]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[61]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[62]0                                |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[6]0                                 |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[7]0                                 |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | uf/res/xm_reg[8]0                                 |                                                |                6 |             24 |         4.00 |
+|  clk_IBUF_BUFG | ua/au/kvh[1].hd[1].u/cv3                          | ua/au/kvh[1].hd[1].u/av[0].accr_reg_i_1__2_n_0 |                7 |             26 |         3.71 |
+|  clk_IBUF_BUFG | ua/au/kvh[0].hd[0].u/cv3                          | ua/au/kvh[0].hd[0].u/av[0].accr_reg_i_1_n_0    |                7 |             26 |         3.71 |
+|  clk_IBUF_BUFG | ua/au/kvh[1].hd[0].u/cv3                          | ua/au/kvh[1].hd[0].u/av[0].accr_reg_i_1__1_n_0 |                7 |             26 |         3.71 |
+|  clk_IBUF_BUFG | ua/au/kvh[3].hd[0].u/cv3                          | ua/au/kvh[3].hd[0].u/av[0].accr_reg_i_1__5_n_0 |                7 |             26 |         3.71 |
+|  clk_IBUF_BUFG | ua/au/kvh[2].hd[0].u/cv3                          | ua/au/kvh[2].hd[0].u/av[0].accr_reg_i_1__3_n_0 |                7 |             26 |         3.71 |
+|  clk_IBUF_BUFG | ua/au/kvh[3].hd[1].u/cv3                          | ua/au/kvh[3].hd[1].u/av[0].accr_reg_i_1__6_n_0 |                7 |             26 |         3.71 |
+|  clk_IBUF_BUFG | ua/au/kvh[0].hd[1].u/cv3                          | ua/au/kvh[0].hd[1].u/av[0].accr_reg_i_1__0_n_0 |                7 |             26 |         3.71 |
+|  clk_IBUF_BUFG | ua/au/kvh[2].hd[1].u/cv3                          | ua/au/kvh[2].hd[1].u/av[0].accr_reg_i_1__4_n_0 |                7 |             26 |         3.71 |
+|  clk_IBUF_BUFG | ua/au/kvh[3].hd[1].u/state_reg[3]                 |                                                |               17 |             27 |         1.59 |
+|  clk_IBUF_BUFG | uf/lin/mv/blk[0]                                  | rst_IBUF                                       |               13 |             30 |         2.31 |
+|  clk_IBUF_BUFG | ua/rp_addr[5]_i_1_n_0                             |                                                |               14 |             30 |         2.14 |
+|  clk_IBUF_BUFG | uf/res/r2m                                        |                                                |                8 |             32 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/i___1_n_0                                  |                                                |               12 |             32 |         2.67 |
+|  clk_IBUF_BUFG | ua/lin/v_buf__0                                   |                                                |                4 |             32 |         8.00 |
+|  clk_IBUF_BUFG | uf/res/i___1_n_0                                  |                                                |               11 |             32 |         2.91 |
+|  clk_IBUF_BUFG | uf/res/ld_we0                                     |                                                |                8 |             32 |         4.00 |
+|  clk_IBUF_BUFG | ua/res/r2m                                        |                                                |                8 |             32 |         4.00 |
+|  clk_IBUF_BUFG | ua/rp/p_0_in__1                                   |                                                |                4 |             32 |         8.00 |
+|  clk_IBUF_BUFG | ua/rp/p_0_in__0                                   |                                                |                4 |             32 |         8.00 |
+|  clk_IBUF_BUFG | uf/lin/mv/run_reg_1                               | rst_IBUF                                       |               16 |             36 |         2.25 |
+|  clk_IBUF_BUFG | uh/lin/o_we_reg_0[0]                              | uh/l_clr                                       |               11 |             41 |         3.73 |
+|  clk_IBUF_BUFG | uh/lin/mv/E[0]                                    | rst_IBUF                                       |               13 |             41 |         3.15 |
+|  clk_IBUF_BUFG | ua/au/CEC                                         | rst_IBUF                                       |               21 |             46 |         2.19 |
+|  clk_IBUF_BUFG | ua/pos_r[0]                                       | rst_IBUF                                       |               44 |             50 |         1.14 |
+|  clk_IBUF_BUFG | uh/rms/ss_r[50]_i_1__1_n_0                        |                                                |               13 |             51 |         3.92 |
+|  clk_IBUF_BUFG | uf/rms/ss_r[50]_i_1__0_n_0                        |                                                |               13 |             51 |         3.92 |
+|  clk_IBUF_BUFG | ua/rms/ss_r[50]_i_1_n_0                           |                                                |               13 |             51 |         3.92 |
+|  clk_IBUF_BUFG | uf/rms/f2                                         | uf/rms/sum[0]_i_1__0_n_0                       |               14 |             56 |         4.00 |
+|  clk_IBUF_BUFG | uh/rms/f2                                         | uh/rms/sum[0]_i_1__1_n_0                       |               14 |             56 |         4.00 |
+|  clk_IBUF_BUFG | ua/rms/f2                                         | ua/rms/sum[0]_i_1_n_0                          |               14 |             56 |         4.00 |
+|  clk_IBUF_BUFG | ua/lin/mv/run_reg_1                               | rst_IBUF                                       |               25 |             57 |         2.28 |
+|  clk_IBUF_BUFG | uf/lin/mv/s[0]                                    | rst_IBUF                                       |               40 |             69 |         1.73 |
+|  clk_IBUF_BUFG | uf/rms/rst                                        |                                                |               20 |             69 |         3.45 |
+|  clk_IBUF_BUFG | ua/lin/mv/s[0]                                    | rst_IBUF                                       |               40 |             70 |         1.75 |
+|  clk_IBUF_BUFG |                                                   | uf/lin/mv/xq_d2                                |               60 |             77 |         1.28 |
+|  clk_IBUF_BUFG |                                                   | uh/lin/mv/xq_d2                                |               51 |             77 |         1.51 |
+|  clk_IBUF_BUFG |                                                   | ua/lin/mv/xq_d2                                |               56 |             77 |         1.38 |
+|  clk_IBUF_BUFG | uh/lin/mv/s[0]                                    | rst_IBUF                                       |               45 |             86 |         1.91 |
+|  clk_IBUF_BUFG | ua/au/kvh[2].hd[1].u/div_step                     | ua/au/kvh[2].hd[1].u/div_load                  |               54 |            128 |         2.37 |
+|  clk_IBUF_BUFG | ua/au/kvh[2].hd[0].u/div_step                     | ua/au/kvh[2].hd[0].u/div_load                  |               50 |            128 |         2.56 |
+|  clk_IBUF_BUFG | ua/au/kvh[0].hd[1].u/div_step                     | ua/au/kvh[0].hd[1].u/div_load                  |               52 |            128 |         2.46 |
+|  clk_IBUF_BUFG | ua/au/kvh[3].hd[0].u/div_step                     | ua/au/kvh[3].hd[0].u/div_load                  |               56 |            128 |         2.29 |
+|  clk_IBUF_BUFG | ua/au/kvh[1].hd[0].u/div_step                     | ua/au/kvh[1].hd[0].u/div_load                  |               54 |            128 |         2.37 |
+|  clk_IBUF_BUFG | ua/au/kvh[0].hd[0].u/div_step                     | ua/au/kvh[0].hd[0].u/div_load                  |               54 |            128 |         2.37 |
+|  clk_IBUF_BUFG | ua/au/kvh[1].hd[1].u/div_step                     | ua/au/kvh[1].hd[1].u/div_load                  |               50 |            128 |         2.56 |
+|  clk_IBUF_BUFG | ua/au/kvh[3].hd[1].u/div_step                     | ua/au/kvh[3].hd[1].u/div_load                  |               61 |            128 |         2.10 |
+|  clk_IBUF_BUFG | ua/au/kvh[0].hd[1].u/FSM_onehot_state_reg_n_0_[1] | rst_IBUF                                       |               28 |            136 |         4.86 |
+|  clk_IBUF_BUFG | ua/au/kvh[0].hd[0].u/FSM_onehot_state_reg_n_0_[1] | rst_IBUF                                       |               32 |            136 |         4.25 |
+|  clk_IBUF_BUFG | ua/au/kvh[3].hd[0].u/FSM_onehot_state_reg_n_0_[1] | rst_IBUF                                       |               27 |            136 |         5.04 |
+|  clk_IBUF_BUFG | ua/au/kvh[1].hd[0].u/FSM_onehot_state_reg_n_0_[1] | rst_IBUF                                       |               26 |            136 |         5.23 |
+|  clk_IBUF_BUFG | ua/au/kvh[3].hd[1].u/FSM_onehot_state_reg_n_0_[1] | rst_IBUF                                       |               33 |            136 |         4.12 |
+|  clk_IBUF_BUFG | ua/au/kvh[1].hd[1].u/FSM_onehot_state_reg_n_0_[1] | rst_IBUF                                       |               29 |            136 |         4.69 |
+|  clk_IBUF_BUFG | ua/au/kvh[2].hd[0].u/FSM_onehot_state_reg_n_0_[1] | rst_IBUF                                       |               26 |            136 |         5.23 |
+|  clk_IBUF_BUFG | ua/au/kvh[2].hd[1].u/FSM_onehot_state_reg_n_0_[1] | rst_IBUF                                       |               24 |            136 |         5.67 |
+|  clk_IBUF_BUFG | ua/au/kvh[3].hd[0].u/av[7].nlo[0]                 |                                                |              143 |            296 |         2.07 |
+|  clk_IBUF_BUFG | ua/au/kvh[1].hd[0].u/av[7].nlo[0]                 |                                                |              144 |            296 |         2.06 |
+|  clk_IBUF_BUFG | ua/au/kvh[0].hd[0].u/av[7].nlo[0]                 |                                                |              137 |            296 |         2.16 |
+|  clk_IBUF_BUFG | ua/au/kvh[0].hd[1].u/av[7].nlo[0]                 |                                                |              141 |            296 |         2.10 |
+|  clk_IBUF_BUFG | ua/au/kvh[1].hd[1].u/av[7].nlo[0]                 |                                                |              133 |            296 |         2.23 |
+|  clk_IBUF_BUFG | ua/au/kvh[3].hd[1].u/av[7].nlo[0]                 |                                                |              144 |            296 |         2.06 |
+|  clk_IBUF_BUFG | ua/au/kvh[2].hd[0].u/av[7].nlo[0]                 |                                                |              145 |            296 |         2.04 |
+|  clk_IBUF_BUFG | ua/au/kvh[2].hd[1].u/av[7].nlo[0]                 |                                                |              138 |            296 |         2.14 |
+|  clk_IBUF_BUFG |                                                   | rst_IBUF                                       |              214 |            494 |         2.31 |
+|  clk_IBUF_BUFG |                                                   | ua/lin/ws/p_0_out                              |              164 |            512 |         3.12 |
+|  clk_IBUF_BUFG |                                                   | uh/lin/ws/p_0_out                              |              196 |            512 |         2.61 |
+|  clk_IBUF_BUFG |                                                   | uf/lin/ws/p_0_out                              |              159 |            512 |         3.22 |
+|  clk_IBUF_BUFG | ua/au/kvh[0].hd[0].u/E[0]                         | rst_IBUF                                       |              465 |           1088 |         2.34 |
+|  clk_IBUF_BUFG | ua/lin/mv/y_valid                                 | rst_IBUF                                       |              615 |           1541 |         2.51 |
+|  clk_IBUF_BUFG | uf/lin/mv/y_valid                                 | rst_IBUF                                       |              669 |           1541 |         2.30 |
+|  clk_IBUF_BUFG | uf/lin/mv/req_d                                   | rst_IBUF                                       |              462 |           1546 |         3.35 |
+|  clk_IBUF_BUFG | ua/lin/mv/req_d                                   | rst_IBUF                                       |              450 |           1546 |         3.44 |
+|  clk_IBUF_BUFG | uh/lin/mv/y_valid                                 | rst_IBUF                                       |              843 |           2053 |         2.44 |
+|  clk_IBUF_BUFG | uh/lin/mv/req_d                                   | rst_IBUF                                       |              630 |           2058 |         3.27 |
+|  clk_IBUF_BUFG |                                                   |                                                |             1046 |           3279 |         3.13 |
++----------------+---------------------------------------------------+------------------------------------------------+------------------+----------------+--------------+
+
+
