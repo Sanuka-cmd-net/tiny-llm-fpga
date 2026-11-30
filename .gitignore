@@ -1,0 +1,22 @@
+# Vivado project and generated files
+Lilly_core/
+.Xil/
+*.jou
+*.log
+*.str
+*.dcp
+*.pb
+*.wdb
+xsim.dir/
+*.backup.*
+
+# Model checkpoint and tokenizer (download separately)
+llama2.c/
+
+# Python
+__pycache__/
+*.pyc
+
+# OS
+Thumbs.db
+.DS_Store
