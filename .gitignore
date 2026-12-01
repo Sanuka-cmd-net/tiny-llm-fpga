@@ -11,7 +11,7 @@ xsim.dir/
 *.backup.*
 
 # ...but keep the simulation logs that belong to the repository
-!docs/reports/sim_logs/*.log
+docs/reports/sim_logs/*.backup.log
 
 # Temporary simulation work folder (run_all_tests.bat)
 .sim/

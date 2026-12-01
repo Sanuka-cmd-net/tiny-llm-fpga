@@ -8,7 +8,7 @@
 
 ## Overview
 
-TINY-LLM-FPGA is a from-scratch hardware implementation of a complete decoder-only transformer language model. The design takes one token and a position as input and produces the next token, with every step of the forward pass (embedding lookup, five transformer layers with grouped-query attention and a KV cache, a gated feed-forward network, the final normalisation, the 512-way output projection and the argmax) executed in Verilog. There is no soft-core CPU and no external memory: all weights, lookup tables and the KV cache live in on-chip block RAM.
+TINY-LLM-FPGA is a from-scratch hardware implementation of a complete decoder-only transformer language model. The design takes one token and a position as input and produces the next token, with every step of the forward pass (embedding lookup, five transformer layers with grouped-query attention and a KV cache, a gated feed-forward network, the final normalisation, the 512-way output projection and the argmax) executed in Verilog. There is no soft-core CPU and no external memory: the weights and the KV cache are held in on-chip block RAM, and the small lookup tables and scale tables in on-chip memory as well.
 
 The model is the 260K-parameter TinyStories checkpoint from `llama2.c` (`stories260K`): `dim 64`, `hidden 172`, `5 layers`, `8 heads / 4 KV heads`, `head size 8`, `vocab 512`, `sequence length 512`. The hardware uses a fully integer datapath (int8 weights, Q12 activations, lookup-table `exp`, `SiLU` and `rsqrt`, an exact restoring divider for the softmax normalisation) and was built against a bit-exact Python integer reference, so every module, and finally the whole chip, can be compared value-for-value.
 
@@ -239,7 +239,9 @@ The design comprises 13 Verilog modules. Every module has a self-checking testbe
 
 | Level          | Testbench          | Result                                                           |
 | -------------- | ------------------ | ---------------------------------------------------------------- |
-| `matvec_unit`, `rmsnorm_unit`, `rope_unit` | per-module | PASS, bit-exact vs Python                           |
+| `matvec_unit`  | `tb_matvec_all`    | PASS, 10 cases (all matrix shapes), 1,240 rows bit-exact         |
+| `rmsnorm_unit` | `tb_rmsnorm`       | PASS, 8 cases bit-exact                                          |
+| `rope_unit`    | `tb_rope`          | PASS, 10 cases bit-exact                                         |
 | `attn_head`    | `tb_attn_head`     | PASS, 10 cases bit-exact (includes q = 0 / n = 512 and all-negative V) |
 | `attn_unit`    | `tb_attn_unit`     | PASS, 96 calls (2 layers, positions 0..47) bit-exact, avg 142 cycles |
 | `ffn_gate`     | `tb_ffn_gate`      | PASS, 24 calls bit-exact, 178 cycles                             |
